@@ -10,14 +10,16 @@ LINEヤフー株式会社とは無関係です。LINE更新による非互換、
 
 [GitHub Releases](https://github.com/yukkuri-matcha-tea/Tencha/releases/latest)で配布しています。
 
-- [root向けAPK](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.2/Tencha-root-2.1.2.apk)
-- [非root向けセット](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.2/Tencha-rootless-kit-2.1.2.zip)。モジュール、LSPatch、作成用スクリプト、説明書を同梱。
-- [非root向けモジュール単体](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.2/Tencha-rootless-module-2.1.2.apk)
-- [SHA-256チェックサム](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.2/Tencha-2.1.2-SHA256SUMS.txt)
+- [root向けAPK](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.3/Tencha-root-2.1.3.apk)
+- [非root向けセット](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.3/Tencha-rootless-kit-2.1.3.zip)。モジュール、LSPatch、作成用スクリプト、説明書を同梱。
+- [非root向けモジュール単体](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.3/Tencha-rootless-module-2.1.3.apk)
+- [SHA-256チェックサム](https://github.com/yukkuri-matcha-tea/Tencha/releases/download/v2.1.3/Tencha-2.1.3-SHA256SUMS.txt)
 
 root向け・非root向けモジュールAPKは同じ内容で、導入方法が異なります。パッチ済みLINE APKは配布しません。
 
-## 2.1.2の変更
+## 2.1.3の変更
+
+- LINE内のモジュール設定が開けない問題と、プロフィール閲覧の選択処理を修正。
 
 - LINE 26.19.2に対応し、モジュール設定、トーク、プロフィール、通話などの参照先を更新。
 - チャットID取得、既読送信、プロフィール装飾の選択・保存抑止、通話のミュート・終了処理を26.19.2に合わせて修正。
@@ -58,7 +60,7 @@ LINE内の **Tencha → モジュール設定 → 通話** に、サウンドボ
 
 ## 対応環境
 
-2.1.2ではLINE **26.19.2（261920183）** の対応表を追加しています。
+2.1.3ではLINE **26.19.2（261920183）** の対応表を追加しています。
 
 2.1.0で追加したLINE **26.17.1（261710173）** と **26.16.0（261600106）** の対応表も同梱しています。[26.17.1の解析・検証記録](docs/line-26.17.1-compatibility.md)、[26.16.0の解析・検証記録](docs/line-26.16.0-compatibility.md)
 
