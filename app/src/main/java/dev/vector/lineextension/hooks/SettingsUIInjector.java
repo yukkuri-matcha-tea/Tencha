@@ -700,6 +700,7 @@ public class SettingsUIInjector implements BaseHook {
       return hostContainer;
     } catch (Throwable t) {
       TextView errorLabel = new TextView(host);
+      Vector.log("Tencha: settings view creation failed", t);
       errorLabel.setText("Error: " + t.getMessage());
       return errorLabel;
     }

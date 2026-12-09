@@ -9,6 +9,8 @@ public final class Version26192 {
   public static LineVersion.Config create() {
     LineVersion.Config v = Version26182.create();
     v.classAliases.clear();
+    v.main.methodHeaderSetButtonVisibility = "setUpButtonVisibility$common_libs";
+    v.main.methodHeaderSetButtonListener = "setUpButtonOnClickListener$common_libs";
     v.classAliases.put("com.linecorp.andromeda.core.d", "com.linecorp.andromeda.core.a");
     v.classAliases.put("androidx.lifecycle.h1", "androidx.lifecycle.b1");
     v.classAliases.put("ew7.i", "gt7.i");

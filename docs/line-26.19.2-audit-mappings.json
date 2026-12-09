@@ -1094,5 +1094,20 @@
     "class": "Lro1/k2;",
     "method": "q0",
     "descriptor": "(Z)V"
+  },
+  {
+    "class": "Ljp/naver/line/android/common/view/header/Header;",
+    "method": "setUpButtonOnClickListener$common_libs",
+    "descriptor": "(Landroid/view/View$OnClickListener;)V"
+  },
+  {
+    "class": "Ljp/naver/line/android/common/view/header/Header;",
+    "method": "setUpButtonVisibility$common_libs",
+    "descriptor": "(Z)V"
+  },
+  {
+    "class": "Lgp6/s0;",
+    "method": "G",
+    "descriptor": "(Ljava/lang/String;)V"
   }
 ]

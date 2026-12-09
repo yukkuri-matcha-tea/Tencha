@@ -291,7 +291,11 @@ public final class OtherProfileViewerHook implements BaseHook {
             });
 
     Vector.module
-        .hook(Reflect.findMethodExact(editorClass, "L", String.class))
+        .hook(
+            Reflect.findMethodExact(
+                editorClass,
+                "26.19.2".equals(LineVersion.getResolvedVersionName()) ? "G" : "L",
+                String.class))
         .intercept(
             chain -> {
               Object result = chain.proceed();
