@@ -19,7 +19,11 @@ public final class CallMultitaskingHook implements BaseHook {
     ClassLoader loader = param.classLoader;
     // Resolve the complete surface before installing anything. All signatures are APK-verified.
     Method[] entries = {
-      Reflect.findMethodExact(c.voicePresenterClass, loader, "p0", boolean.class),
+      Reflect.findMethodExact(
+          c.voicePresenterClass,
+          loader,
+          "26.19.2".equals(LineVersion.getResolvedVersionName()) ? "q0" : "p0",
+          boolean.class),
       Reflect.findMethodExact(
           c.videoLauncherClass, loader, "a", Reflect.findClass(c.videoRequestClass, loader)),
       Reflect.findMethodExact(c.cameraGateClass, loader, "a", Activity.class)

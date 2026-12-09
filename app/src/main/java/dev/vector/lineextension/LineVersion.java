@@ -679,6 +679,7 @@ public class LineVersion {
     VERSION_TABLE.put("26.16.0", dev.vector.lineextension.versions.Version26160.create());
     VERSION_TABLE.put("26.17.1", dev.vector.lineextension.versions.Version26171.create());
     VERSION_TABLE.put("26.18.2", dev.vector.lineextension.versions.Version26182.create());
+    VERSION_TABLE.put("26.19.2", dev.vector.lineextension.versions.Version26192.create());
   }
 
   private static volatile Config cachedConfig = null;

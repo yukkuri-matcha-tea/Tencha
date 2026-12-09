@@ -140,20 +140,13 @@ public final class OtherProfileViewerHook implements BaseHook {
                 Object renderer =
                     Reflect.getObjectField(
                         hostController, cfg.profileViewer.controllerRendererField);
-                Object analytics =
-                    Reflect.newInstance(
-                        Reflect.findClass(cfg.profileViewer.analyticsClass, classLoader),
-                        false,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null);
+                Class<?> analyticsClass =
+                    Reflect.findClass(cfg.profileViewer.analyticsClass, classLoader);
+                // 26.19.2 drops the last optional string from the editor analytics model.
+                Object[] analyticsArgs =
+                    new Object["26.19.2".equals(LineVersion.getResolvedVersionName()) ? 10 : 11];
+                analyticsArgs[0] = false;
+                Object analytics = Reflect.newInstance(analyticsClass, analyticsArgs);
                 Object editor =
                     Reflect.newInstance(
                         Reflect.findClass(cfg.profileViewer.decoEditorControllerClass, classLoader),

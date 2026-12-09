@@ -286,6 +286,27 @@ public class LineVersionCompatibilityTest {
   }
 
   @Test
+  public void line26192UsesItsExactMappingsAndPreservesThePreviousVersion() {
+    LineVersion.Config current =
+        LineVersion.resolveVersion("LINE/26.19.2 (261920183)", name -> false);
+    assertNotNull(current);
+    assertEquals("exact", LineVersion.getCompatibilityState());
+    assertEquals("26.19.2", LineVersion.getResolvedVersionName());
+    assertEquals("yb8.f", current.settings.settingsAdapterClass);
+    assertEquals("u", current.chat.methodGetChatId);
+    assertEquals("d", current.chat.searchControllerSearchBoxMethod);
+    assertEquals("L0", current.thrift.v1);
+    assertEquals("e", current.camera.methodUseExternalCamera);
+    assertEquals("xt7.e", current.classAliases.get("vw7.e"));
+
+    LineVersion.Config previous = LineVersion.resolveVersion("26.18.2", name -> false);
+    assertEquals("wj8.f", previous.settings.settingsAdapterClass);
+    assertEquals("v0", previous.chat.searchControllerSearchBoxMethod);
+    assertEquals("X0", previous.thrift.v1);
+    assertEquals("s18.e", previous.classAliases.get("vw7.e"));
+  }
+
+  @Test
   public void line26171ResolvesItsOwnHookFamiliesWithoutChangingThePreviousVersion() {
     LineVersion.Config current =
         LineVersion.resolveVersion("LINE/26.17.1 (261710173)", name -> false);

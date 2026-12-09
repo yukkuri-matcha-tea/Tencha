@@ -30,7 +30,8 @@ final class NativeCallBridge {
         || "26.15.1".equals(version)
         || "26.16.0".equals(version)
         || "26.17.1".equals(version)
-        || isLine26182(version);
+        || isLine26182(version)
+        || "26.19.2".equals(version);
   }
 
   static boolean isLine26171() {
@@ -43,6 +44,10 @@ final class NativeCallBridge {
 
   private static boolean isLine26182(String version) {
     return "26.18.2".equals(version);
+  }
+
+  static boolean isLine26192() {
+    return "26.19.2".equals(LineVersion.getResolvedVersionName());
   }
 
   static synchronized boolean ensureLoaded(Context context) {
@@ -172,7 +177,7 @@ final class NativeCallBridge {
       long audioSessionStream, String participantId, float multiplier);
 
   private static boolean installSoundboardMixer() {
-    return nativeInstallSoundboardMixer(isLine26182());
+    return nativeInstallSoundboardMixer(isLine26182() || isLine26192());
   }
 
   private static native boolean nativeInstallSoundboardMixer(boolean line26182);

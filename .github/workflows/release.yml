@@ -26,6 +26,18 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v5
 
+      - name: Check public release contents
+        shell: bash
+        run: |
+          if git ls-files | grep -Ei '(^|/)(watch|wear)(/|$)|\.rpk$|WatchLink|WatchRpc|MiFitnessWatchBridge'; then
+            echo 'Watch companion files cannot be included in a public release.' >&2
+            exit 1
+          fi
+          if git grep -inE 'tenchaWearSdk|WATCH_LINK|registerWatchBridge|Redmi Watch連携' -- app README.md; then
+            echo 'Watch integration references cannot be included in a public release.' >&2
+            exit 1
+          fi
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:

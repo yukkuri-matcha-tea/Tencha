@@ -719,13 +719,17 @@ public final class CallMicLevelHook implements BaseHook {
       boolean line26182 = NativeCallBridge.isLine26182();
       boolean line26171 = NativeCallBridge.isLine26171();
       boolean line26160 = "26.16.0".equals(LineVersion.getResolvedVersionName());
-      String streamMuteMethod = line26182 ? "x" : line26171 ? "V" : line26160 ? "t" : "o";
-      String sessionReleaseMethod = line26182 ? "I0" : line26171 ? "T0" : line26160 ? "o0" : "g0";
-      String controlMuteMethod = line26182 ? "i1" : line26171 || line26160 ? "j1" : "h1";
+      boolean line26192 = NativeCallBridge.isLine26192();
+      String streamMuteMethod =
+          line26192 ? "B0" : line26182 ? "x" : line26171 ? "V" : line26160 ? "t" : "o";
+      String sessionReleaseMethod =
+          line26192 ? "P1" : line26182 ? "I0" : line26171 ? "T0" : line26160 ? "o0" : "g0";
+      String controlMuteMethod =
+          line26182 || line26192 ? "i1" : line26171 || line26160 ? "j1" : "h1";
       Method sessionGetter =
           isLine26150()
               ? Reflect.findMethodExact(
-                  audioControl, line26182 || line26171 || line26160 ? "d1" : "b1")
+                  audioControl, line26182 || line26192 || line26171 || line26160 ? "d1" : "b1")
               : null;
       Method streamMute =
           Reflect.findMethodExact(session, streamMuteMethod, int.class, long.class, boolean.class);
@@ -841,9 +845,11 @@ public final class CallMicLevelHook implements BaseHook {
       boolean line26160 = "26.16.0".equals(LineVersion.getResolvedVersionName());
       boolean line26171 = NativeCallBridge.isLine26171();
       boolean line26182 = NativeCallBridge.isLine26182();
-      String settingsItemsMethod = line26160 || line26182 ? "x" : (line26150 ? "v" : "u");
-      String titleMethod = line26150 && !line26160 && !line26182 ? "g" : "d";
-      String enabledMethod = line26150 && !line26171 && !line26182 ? "j" : "h";
+      boolean line26192 = NativeCallBridge.isLine26192();
+      String settingsItemsMethod =
+          line26192 ? "u" : line26160 || line26182 ? "x" : (line26150 ? "v" : "u");
+      String titleMethod = line26150 && !line26160 && !line26182 && !line26192 ? "g" : "d";
+      String enabledMethod = line26192 ? "i" : line26150 && !line26171 && !line26182 ? "j" : "h";
       Class<?> itemInterface = Reflect.findClass(itemInterfaceName, classLoader);
       Class<?> liveData = Reflect.findClass("androidx.lifecycle.h1", classLoader);
       // Resolve every value before exposing the proxy to LINE. If LINE changes this API, menu
@@ -890,10 +896,15 @@ public final class CallMicLevelHook implements BaseHook {
   }
 
   private static Object newConstantLiveData(Class<?> liveDataClass, Object value) {
-    if (NativeCallBridge.isLine26171() || NativeCallBridge.isLine26182()) {
+    if (NativeCallBridge.isLine26171()
+        || NativeCallBridge.isLine26182()
+        || NativeCallBridge.isLine26192()) {
       // The current MutableLiveData exposes only a no-arg constructor and inherits setValue.
       Object liveData = Reflect.newInstance(liveDataClass);
-      Reflect.callMethod(liveData, NativeCallBridge.isLine26182() ? "r" : "u", value);
+      Reflect.callMethod(
+          liveData,
+          NativeCallBridge.isLine26192() ? "q" : NativeCallBridge.isLine26182() ? "r" : "u",
+          value);
       return liveData;
     }
     try {
@@ -1017,7 +1028,9 @@ public final class CallMicLevelHook implements BaseHook {
     if (mainContentId == 0) return null;
     // AndroidX's findFragmentById is obfuscated in LINE's build.
     String findFragment =
-        NativeCallBridge.isLine26182() ? "K" : NativeCallBridge.isLine26171() ? "J" : "I";
+        NativeCallBridge.isLine26182() || NativeCallBridge.isLine26192()
+            ? "K"
+            : NativeCallBridge.isLine26171() ? "J" : "I";
     return Reflect.callMethod(manager, findFragment, mainContentId);
   }
 

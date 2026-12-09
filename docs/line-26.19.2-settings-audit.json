@@ -1,0 +1,48 @@
+[
+  {
+    "class": "Lyb8/f;",
+    "method": "n",
+    "descriptor": "(Ljava/util/Collection;)V"
+  },
+  {
+    "class": "Lyb8/f;",
+    "method": "q",
+    "descriptor": "(I)Lyb8/f$c;"
+  },
+  {
+    "class": "Lun5/b;",
+    "method": "r",
+    "descriptor": "(Lyb8/f$b;I)V"
+  },
+  {
+    "class": "Lsi5/a;",
+    "method": "<init>",
+    "descriptor": "(Lti5/j0;)V"
+  },
+  {
+    "class": "Lsi5/a;",
+    "method": "i",
+    "descriptor": "()I"
+  },
+  {
+    "class": "Lyb8/f;"
+  },
+  {
+    "class": "Lsi5/a;"
+  },
+  {
+    "class": "Lyb8/f$b;"
+  },
+  {
+    "class": "Lti5/w;"
+  },
+  {
+    "class": "Lyb8/f$c;"
+  },
+  {
+    "class": "Lti5/b0;"
+  },
+  {
+    "class": "Lun5/b;"
+  }
+]

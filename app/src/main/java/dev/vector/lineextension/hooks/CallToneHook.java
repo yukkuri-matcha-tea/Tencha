@@ -16,7 +16,11 @@ public final class CallToneHook implements BaseHook {
     if (!NativeCallBridge.uses2615CallApi()) return;
     ClassLoader loader = param.classLoader;
     String uriToneSource =
-        NativeCallBridge.isLine26171() || NativeCallBridge.isLine26182() ? "x30.b" : "a40.b";
+        NativeCallBridge.isLine26171()
+                || NativeCallBridge.isLine26182()
+                || NativeCallBridge.isLine26192()
+            ? "x30.b"
+            : "a40.b";
     for (String source : new String[] {"ps7.a$a$a", "ps7.a$a$b"}) {
       try {
         Vector.module
