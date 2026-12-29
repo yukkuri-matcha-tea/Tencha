@@ -40,7 +40,7 @@ public class ReadReceiptHandler implements BaseHook {
     if ("26.16.0".equals(LineVersion.getResolvedVersionName())
         || "26.17.1".equals(LineVersion.getResolvedVersionName())
         || "26.18.2".equals(LineVersion.getResolvedVersionName())
-        || "26.19.2".equals(LineVersion.getResolvedVersionName())) {
+        || (NativeCallBridge.isLine26200() || NativeCallBridge.isLine26192())) {
       // Validate required interception points before reporting successful registration.
       Reflect.findMethodExact(
           cfg.thrift.talkServiceClientImplClass,

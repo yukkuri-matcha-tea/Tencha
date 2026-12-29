@@ -68,12 +68,14 @@ public final class CallTtsMessageHook implements BaseHook {
 
   static void captureGroupChatId(Object session) {
     Object model = Reflect.getObjectField(session, "l");
-    Object connect = Reflect.getObjectField(model, "j");
+    Object connect = Reflect.getObjectField(model, NativeCallBridge.isLine26200() ? "i" : "j");
     // The connect info returns the conversation ID. The model's name fields are display labels.
     String idMethod =
-        NativeCallBridge.isLine26192()
-            ? "t"
-            : NativeCallBridge.isLine26182() ? "u" : NativeCallBridge.isLine26171() ? "s" : "q";
+        NativeCallBridge.isLine26200()
+            ? "s"
+            : NativeCallBridge.isLine26192()
+                ? "t"
+                : NativeCallBridge.isLine26182() ? "u" : NativeCallBridge.isLine26171() ? "s" : "q";
     CallTtsManager.setCallGroupChatId((String) Reflect.callMethod(connect, idMethod));
   }
 

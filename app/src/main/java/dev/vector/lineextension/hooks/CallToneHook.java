@@ -19,6 +19,7 @@ public final class CallToneHook implements BaseHook {
         NativeCallBridge.isLine26171()
                 || NativeCallBridge.isLine26182()
                 || NativeCallBridge.isLine26192()
+                || NativeCallBridge.isLine26200()
             ? "x30.b"
             : "a40.b";
     for (String source : new String[] {"ps7.a$a$a", "ps7.a$a$b"}) {

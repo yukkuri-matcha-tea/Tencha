@@ -144,7 +144,10 @@ public final class OtherProfileViewerHook implements BaseHook {
                     Reflect.findClass(cfg.profileViewer.analyticsClass, classLoader);
                 // 26.19.2 drops the last optional string from the editor analytics model.
                 Object[] analyticsArgs =
-                    new Object["26.19.2".equals(LineVersion.getResolvedVersionName()) ? 10 : 11];
+                    new Object
+                        [(NativeCallBridge.isLine26200() || NativeCallBridge.isLine26192())
+                            ? 10
+                            : 11];
                 analyticsArgs[0] = false;
                 Object analytics = Reflect.newInstance(analyticsClass, analyticsArgs);
                 Object editor =
@@ -294,7 +297,9 @@ public final class OtherProfileViewerHook implements BaseHook {
         .hook(
             Reflect.findMethodExact(
                 editorClass,
-                "26.19.2".equals(LineVersion.getResolvedVersionName()) ? "G" : "L",
+                (NativeCallBridge.isLine26200() || NativeCallBridge.isLine26192())
+                    ? (NativeCallBridge.isLine26200() ? "I" : "G")
+                    : "L",
                 String.class))
         .intercept(
             chain -> {
@@ -728,7 +733,9 @@ public final class OtherProfileViewerHook implements BaseHook {
         Object renderer =
             Reflect.getObjectField(state.editor, cfg.profileViewer.editorRendererField);
         Object loader = Reflect.getObjectField(renderer, "j");
-        Object request = Reflect.callMethod(loader, "b", media, null, true, false);
+        Object request =
+            Reflect.callMethod(
+                loader, NativeCallBridge.isLine26200() ? "a" : "b", media, null, true, false);
         if (request == null) throw new IllegalStateException("LINE media URL unavailable");
         Reflect.callMethod(request, cfg.profileViewer.methodLoadImageIntoView, zoom);
       } else {

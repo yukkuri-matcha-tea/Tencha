@@ -149,6 +149,23 @@ public class RemoveHeaderButtons implements BaseHook {
   }
 
   private static void hookSearchBarAiButton(LineVersion.Config cfg, Class<?> cls) {
+    if ("26.20.0".equals(LineVersion.getResolvedVersionName())) {
+      // Visibility and taps now share a mode selector with the pet shortcut.
+      Method mode = Reflect.findMethodExact(cls, "A");
+      Object ai = safeValueOf(mode.getReturnType(), "AI");
+      Object hidden = safeValueOf(mode.getReturnType(), "HIDDEN");
+      if (ai == null || hidden == null) return;
+      Vector.module
+          .hook(mode)
+          .intercept(
+              chain -> {
+                Object result = chain.proceed();
+                return result == ai && Main.options.removeSearchBarAgentIButton.enabled
+                    ? hidden
+                    : result;
+              });
+      return;
+    }
     Method visible = findZeroArgMethod(cls, cfg.searchBarAgentI.talkVisibleMethod, boolean.class);
     Method click = findZeroArgMethod(cls, cfg.searchBarAgentI.talkClickMethod, void.class);
 

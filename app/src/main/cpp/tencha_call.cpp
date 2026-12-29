@@ -160,6 +160,7 @@ void addUnique(std::vector<std::string>* values, const char* value) {
 }
 
 constexpr std::uintptr_t kRecordCallbackOffset = 0x441f1c;
+constexpr std::uintptr_t kRecordCallbackOffset26200 = 0x4488cc;
 constexpr std::uintptr_t kRecordCallbackOffset26182 = 0x449b8c;
 constexpr int kSoundboardSampleRate = 16000;
 
@@ -259,7 +260,7 @@ void writeAbsoluteJump(void* destination, const void* target) {
               sizeof(address));
 }
 
-bool installSoundboardHook(bool line26182) {
+bool installSoundboardHook(bool line26182, bool line26200) {
   std::lock_guard<std::mutex> guard(hookMutex);
   if (originalRecordCallback != nullptr) return true;
 
@@ -270,8 +271,8 @@ bool installSoundboardHook(bool line26182) {
     return false;
   }
   auto* target = reinterpret_cast<void*>(
-      andromedaBase + (line26182 ? kRecordCallbackOffset26182 : kRecordCallbackOffset));
-  if (line26182) {
+      andromedaBase + (line26200 ? kRecordCallbackOffset26200 : line26182 ? kRecordCallbackOffset26182 : kRecordCallbackOffset));
+  if (line26182 || line26200) {
     // The 26.18.2 ELF exports this symbol. Verify the address as well as the trampoline bytes.
     Dl_info info{};
     constexpr const char* kRecordCallbackSymbol =
@@ -319,8 +320,8 @@ bool installSoundboardHook(bool line26182) {
 
 extern "C" JNIEXPORT jboolean JNICALL
 Java_dev_vector_lineextension_hooks_NativeCallBridge_nativeInstallSoundboardMixer(
-    JNIEnv*, jclass, jboolean line26182) {
-  return installSoundboardHook(line26182 == JNI_TRUE) ? JNI_TRUE : JNI_FALSE;
+    JNIEnv*, jclass, jboolean line26182, jboolean line26200) {
+  return installSoundboardHook(line26182 == JNI_TRUE, line26200 == JNI_TRUE) ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT jboolean JNICALL

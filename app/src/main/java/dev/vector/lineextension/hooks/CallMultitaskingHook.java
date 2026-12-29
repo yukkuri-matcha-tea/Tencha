@@ -22,7 +22,7 @@ public final class CallMultitaskingHook implements BaseHook {
       Reflect.findMethodExact(
           c.voicePresenterClass,
           loader,
-          "26.19.2".equals(LineVersion.getResolvedVersionName()) ? "q0" : "p0",
+          (NativeCallBridge.isLine26200() || NativeCallBridge.isLine26192()) ? "q0" : "p0",
           boolean.class),
       Reflect.findMethodExact(
           c.videoLauncherClass, loader, "a", Reflect.findClass(c.videoRequestClass, loader)),
